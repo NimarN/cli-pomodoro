@@ -14,11 +14,12 @@ func main() {
 	var shortBreakMinutes = flag.Int("short-break-minutes", 5, "Short break duration in minutes")
 	var longBreakMinutes = flag.Int("long-break-minutes", 25, "Long break duration in minutes")
 
-	var cycles = flag.Int("cycles", 4, "Cycles Xin the current pomodoro")
+	var cycles = flag.Int("cycles", 4, "Cycles in the current pomodoro interval")
 
 	flag.Parse()
 	
-	mapToConfig(*workHours, *workMinutes, *shortBreakMinutes, *longBreakMinutes, *cycles)
+	timerConfig := mapToConfig(*workHours, *workMinutes, *shortBreakMinutes, *longBreakMinutes, *cycles)
 
+	runTimer(timerConfig.WorkDuration)
 }
 
