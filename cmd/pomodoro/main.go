@@ -35,21 +35,27 @@ func main() {
 	runTimer(timerConfig.WorkDuration)
 }
 
+// Error cases
+var ErrorNegativeDuration = errors.New("working duration cannot be negative")
+var ErrorZeroWorkingDuration = errors.New("working duration cannot be 0")
+var ErrorNonPositiveBreak = errors.New("break duration cannot be less than 1 minute")
+var ErrorNonPositiveCycles = errors.New("cycles must be greater than 0")
+
 func validate(workHours, workMinutes, shortBreak, longBreak, cycles int) error {
 	if workHours < 0 || workMinutes < 0 {
-		return errors.New("working duration cannot be negative")
+		return ErrorNegativeDuration
 	}
 
 	if workHours == 0 && workMinutes == 0 {
-		return errors.New("working duration cannot be 0")
+		return ErrorZeroWorkingDuration
 	}
 
 	if shortBreak < 1 || longBreak < 1 {
-		return errors.New("break duration cannot be less than 1 minute")
+		return ErrorNonPositiveBreak
 	}
 
 	if cycles < 1 {
-		return errors.New("cycles must be greater than 0")
+		return ErrorNonPositiveCycles
 	}
 
 	return nil
