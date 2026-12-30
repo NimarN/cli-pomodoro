@@ -29,9 +29,24 @@ func TestMapToConfig(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := mapToConfig(tt.workHours, tt.workMinutes, tt.shortBreakMinutes, tt.longBreakMinutes, tt.cycles)
+			got := mapToConfig(
+				tt.workHours,
+				tt.workMinutes,
+				tt.shortBreakMinutes,
+				tt.longBreakMinutes,
+				tt.cycles,
+			)
 			if got != tt.want {
-				t.Errorf("mapToconfig(%d, %d, %d, %d, %d) = %v, wanted: %v", tt.workHours, tt.workMinutes, tt.shortBreakMinutes, tt.longBreakMinutes, tt.cycles, got, tt.want)
+				t.Errorf(
+					"mapToconfig(%d, %d, %d, %d, %d) = %v, wanted: %v",
+					tt.workHours,
+					tt.workMinutes,
+					tt.shortBreakMinutes,
+					tt.longBreakMinutes,
+					tt.cycles,
+					got,
+					tt.want,
+				)
 			}
 		})
 	}
@@ -57,10 +72,23 @@ func TestValidate(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			gotErr := validate(tt.workHours, tt.workMinutes, tt.shortBreakMinutes, tt.longBreakMinutes, tt.cycles)
+			gotErr := validate(
+				tt.workHours,
+				tt.workMinutes,
+				tt.shortBreakMinutes,
+				tt.longBreakMinutes,
+				tt.cycles,
+			)
 
 			if (gotErr != nil) != tt.wantErr {
-				t.Errorf("validate(%d, %d, %d, %d, %d) should return an error", tt.workHours, tt.workMinutes, tt.shortBreakMinutes, tt.longBreakMinutes, tt.cycles)
+				t.Errorf(
+					"validate(%d, %d, %d, %d, %d) should return an error",
+					tt.workHours,
+					tt.workMinutes,
+					tt.shortBreakMinutes,
+					tt.longBreakMinutes,
+					tt.cycles,
+				)
 			}
 		})
 	}
