@@ -37,3 +37,31 @@ func TestMapToConfig(t *testing.T) {
 	}
 
 }
+
+func TestValidate(t *testing.T) {
+	tests := []struct {
+		name                                                                string
+		workHours, workMinutes, shortBreakMinutes, longBreakMinutes, cycles int
+		wantErr                                                             bool
+	}{
+		{
+			name:              "negative hours",
+			workHours:         -1,
+			workMinutes:       1,
+			shortBreakMinutes: 1,
+			longBreakMinutes:  1,
+			cycles:            1,
+			wantErr:           true,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			gotErr := validate(tt.workHours, tt.workMinutes, tt.shortBreakMinutes, tt.longBreakMinutes, tt.cycles)
+
+			if (gotErr != nil) != tt.wantErr {
+				t.Errorf("validate(%d, %d, %d, %d, %d) should return an error", tt.workHours, tt.workMinutes, tt.shortBreakMinutes, tt.longBreakMinutes, tt.cycles)
+			}
+		})
+	}
+}
