@@ -7,6 +7,12 @@ import (
 	"os"
 )
 
+// Error cases
+var ErrorNegativeDuration = errors.New("working duration cannot be negative")
+var ErrorZeroWorkingDuration = errors.New("working duration cannot be 0")
+var ErrorNonPositiveBreak = errors.New("break duration cannot be less than 1 minute")
+var ErrorNonPositiveCycles = errors.New("cycles must be greater than 0")
+
 func main() {
 
 	// We can set the working interval in hours and minutes
@@ -32,14 +38,22 @@ func main() {
 	timerConfig := mapToConfig(*workHours, *workMinutes, *shortBreakMinutes, *longBreakMinutes, *cycles)
 
 	// run the timer
-	runTimer(timerConfig.WorkDuration)
-}
+	for {
+		for cycle := 1; cycle <= timerConfig.Cycles; cycle++ {
+			// main work timer
+			runTimer(timerConfig.WorkDuration, WorkInterval, cycle)
 
-// Error cases
-var ErrorNegativeDuration = errors.New("working duration cannot be negative")
-var ErrorZeroWorkingDuration = errors.New("working duration cannot be 0")
-var ErrorNonPositiveBreak = errors.New("break duration cannot be less than 1 minute")
-var ErrorNonPositiveCycles = errors.New("cycles must be greater than 0")
+			if cycle == timerConfig.Cycles {
+				// time for a long break
+				runTimer(timerConfig.LongBreakDuration, LongBreak, cycle)
+			} else {
+				// time for a short break
+				runTimer(timerConfig.ShortBreakDuration, ShortBreak, cycle)
+			}
+		}
+
+	}
+}
 
 func validate(workHours, workMinutes, shortBreak, longBreak, cycles int) error {
 	if workHours < 0 || workMinutes < 0 {

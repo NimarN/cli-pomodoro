@@ -13,6 +13,16 @@ type TimerConfig struct {
 	Cycles             int
 }
 
+type State string
+
+// The current state that the timer is in
+const (
+	Idle         State = "idle"
+	WorkInterval State = "work"
+	ShortBreak   State = "short break"
+	LongBreak    State = "long break"
+)
+
 func mapToConfig(workHours int, workMinutes int, shortBreakMinutes int, longBreakMinutes int, cycles int) TimerConfig {
 	workDuration := time.Duration(workHours)*time.Hour + time.Duration(workMinutes)*time.Minute
 	shortBreakDuration := time.Duration(shortBreakMinutes) * time.Minute
@@ -26,7 +36,7 @@ func mapToConfig(workHours int, workMinutes int, shortBreakMinutes int, longBrea
 	}
 }
 
-func runTimer(timerDuration time.Duration) {
+func runTimer(timerDuration time.Duration, state State, currentCycle int) {
 	ticker := time.NewTicker(200 * time.Millisecond)
 	defer ticker.Stop()
 
@@ -37,7 +47,6 @@ func runTimer(timerDuration time.Duration) {
 		case <-ticker.C:
 			remaining := time.Until(endTime)
 			if remaining <= 0 {
-				fmt.Println("Current Work Interval completed")
 				return
 			}
 
@@ -45,8 +54,9 @@ func runTimer(timerDuration time.Duration) {
 			hours := total / 3600
 			minutes := (total % 3600) / 60
 			seconds := total % 60
-			fmt.Printf("\r%02d:%02d:%02d", hours, minutes, seconds)
+			fmt.Printf("\r%s interval: %d %02d:%02d:%02d", state, currentCycle, hours, minutes, seconds)
 
+			// eventually we will add other cases like pause/cancel
 		}
 
 	}
